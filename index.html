@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMP 2027 New ECO (33/41/26) Weighted Score &amp; ATP Audit Calculator (Free)</title>
+  <meta name="description" content="Free 2026–2027 PMP Exam weighted score calibrator (People 33%, Process 41%, Business Environment 26%), 180-question pacing planner, and Dec 1, 2026 35-hour ATP eligibility checker." />
+  <meta property="og:title" content="PMP 2027 New ECO (33/41/26) Weighted Score &amp; ATP Audit Calculator (Free)" />
+  <meta property="og:description" content="Calculate your real 2027 PMP weighted mock score under the 33/41/26 ECO, compare against the legacy 42/50/8 split, and check Dec 1, 2026 35-hour ATP audit rules." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0a141d;
+      --card: #11202e;
+      --card-2: #172b3d;
+      --border: #254059;
+      --text: #eef7ff;
+      --muted: #98b4cc;
+      --teal: #2dd4bf;
+      --blue: #38bdf8;
+      --amber: #fbbf24;
+      --green: #4ade80;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top left, #123147 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 20px; font-size: 13px; color: var(--muted);
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(45,212,191,0.14); color: var(--teal);
+      border: 1px solid rgba(45,212,191,0.35);
+      padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 12px;
+    }
+    .nav-link { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--border); }
+    .nav-link:hover { color: var(--text); }
+    h1 { font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: 1.18; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 1.02rem; max-width: 800px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+    .card h2 { font-size: 1.1rem; margin: 0 0 12px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    select, input[type="date"], input[type="number"] {
+      width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 15px; outline: none;
+    }
+    select:focus, input:focus { border-color: var(--teal); }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .range-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--teal); font-weight: 700; }
+    .score-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi .k-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi .k-val { font-size: 1.65rem; font-weight: 800; margin-top: 4px; }
+    .kpi .k-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .pill {
+      display: inline-block; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12.5px; margin-bottom: 10px;
+    }
+    .ok { background: rgba(74,222,128,0.16); color: var(--green); border: 1px solid rgba(74,222,128,0.4); }
+    .warn { background: rgba(251,191,36,0.16); color: var(--amber); border: 1px solid rgba(251,191,36,0.4); }
+    .bad { background: rgba(248,113,113,0.16); color: var(--red); border: 1px solid rgba(248,113,113,0.4); }
+    .audit-result {
+      margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .spec-strip {
+      margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      font-size: 12.5px; text-align: center;
+    }
+    .spec-strip div { background: #0d1a26; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .cta-box {
+      margin-top: 22px; background: linear-gradient(135deg, #132c3d 0%, #0d1c29 100%);
+      border: 1px solid rgba(45,212,191,0.45); border-radius: 16px; padding: 22px;
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+    }
+    @media (max-width: 720px) { .cta-box { grid-template-columns: 1fr; } }
+    .cta-box h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--teal); }
+    .cta-box p { margin: 0; color: var(--muted); font-size: 14px; }
+    .btn-col { display: flex; flex-direction: column; gap: 10px; min-width: 245px; }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none; font-weight: 700;
+      padding: 12px 18px; border-radius: 10px; font-size: 14.5px; transition: transform 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--teal); color: #07131a; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--teal); }
+    .faq { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .faq { grid-template-columns: 1fr; } }
+    .faq .card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .faq .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    footer { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="badge">July 2026 ECO (33 / 41 / 26) • Dec 1, 2026 ATP Rules</span>
+      <span>Also preparing for CFA Level I? <a class="nav-link" href="../cfa-2027-study-calculator/">Free CFA 2027 Calculator →</a></span>
+    </div>
+
+    <h1>PMP 2027 New ECO (33/41/26) Score &amp; ATP Audit Calculator</h1>
+    <p class="sub">Business Environment jumped 3.25× (from 8% to 26%). Calibrate your real 2026–2027 PMP weighted mock score and verify whether your 35-hour training passes PMI's December 1, 2026 ATP audit rule.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. New ECO (33/41/26) Mock Score Calibrator</h2>
+        <div id="scorePill" class="pill ok">Pass-Ready</div>
+
+        <label for="sPeople">People Domain Score (33% weight — was 42%)</label>
+        <div class="range-row"><span>40%</span><span id="vPeople">76%</span><span>100%</span></div>
+        <input type="range" id="sPeople" min="40" max="100" value="76" />
+
+        <label for="sProcess">Process Domain Score (41% weight — was 50%)</label>
+        <div class="range-row"><span>40%</span><span id="vProcess">78%</span><span>100%</span></div>
+        <input type="range" id="sProcess" min="40" max="100" value="78" />
+
+        <label for="sBiz">Business Environment Score (26% weight — was 8%!)</label>
+        <div class="range-row"><span>40%</span><span id="vBiz">62%</span><span>100%</span></div>
+        <input type="range" id="sBiz" min="40" max="100" value="62" />
+
+        <div class="score-box">
+          <div class="kpi">
+            <div class="k-label">2026–2027 ECO Score</div>
+            <div class="k-val" id="newScore">--%</div>
+            <div class="k-sub">33% / 41% / 26% weighted</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Legacy 2021 ECO Score</div>
+            <div class="k-val" id="oldScore">--%</div>
+            <div class="k-sub" id="deltaNote">Delta: --</div>
+          </div>
+        </div>
+
+        <div class="spec-strip">
+          <div><strong>180 Questions</strong><br>170 scored + 10 pretest</div>
+          <div><strong>240 Minutes</strong><br>80s / Q • Breaks @ Q60 &amp; Q120</div>
+          <div><strong>40 / 60 Split</strong><br>40% Predictive • 60% Agile/Hybrid</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Dec 1, 2026 35-Hour ATP &amp; Eligibility Checker</h2>
+
+        <label for="eduTier">Education Background</label>
+        <select id="eduTier">
+          <option value="36">4-Year Degree (Requires 36 non-overlapping PM months in 10 yrs)</option>
+          <option value="60">High School / Associate (Requires 60 non-overlapping PM months in 10 yrs)</option>
+        </select>
+
+        <label for="pmMonths">Non-Overlapping PM Months Logged (Last 10 Years)</label>
+        <input type="number" id="pmMonths" min="0" max="120" value="42" />
+
+        <label for="courseFormat">35-Hour Training Course Format</label>
+        <select id="courseFormat">
+          <option value="self">Self-Paced / On-Demand 35-Hour Course</option>
+          <option value="live_atp">Live Instructor-Led (PMI ATP / China REP / Accredited University)</option>
+          <option value="live_pre">Live Instructor-Led Completed BEFORE Dec 1, 2026</option>
+          <option value="live_non">Live Instructor-Led (Non-ATP Provider) on/after Dec 1, 2026</option>
+        </select>
+
+        <label for="weeklyHrs">Planned Weekly Study Hours</label>
+        <div class="range-row"><span>5 hrs/wk</span><span id="vWeekly">12 hrs/wk</span><span>30 hrs/wk</span></div>
+        <input type="range" id="weeklyHrs" min="5" max="30" value="12" />
+
+        <div class="audit-result" id="auditOut"></div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h3>Want the Full 36-Theme 33/41/26 Tracker, Mock Calibrator &amp; ATP Audit Log?</h3>
+        <p>Get the complete <strong>PMP 2027 Exam Command Center (Notion Free + Excel)</strong> with automated 33/41/26 readiness gates, a spaced-repetition PMI Mindset Mistake Log (+3/+7/+14d), 10-slot 180Q Mock Calibrator, and 12-Week Playbook — or start with our free 2-page diagnostic PDF.</p>
+      </div>
+      <div class="btn-col">
+        <a class="btn btn-primary" href="https://grumpster21.gumroad.com/l/pmp-2027-command-center" target="_blank" rel="noopener">Get Full PMP 2027 Kit ($39)</a>
+        <a class="btn btn-secondary" href="https://grumpster21.gumroad.com/l/pmp-2027-eco-checklist" target="_blank" rel="noopener">Download Free ECO Checklist ($0+)</a>
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="card">
+        <h3>Why Business Environment (26%) Trips Up Strong Candidates</h3>
+        <p>In the old 2021 blueprint, Business Environment was only 8% of your score. Now it is 26%—covering ROI/NPV benefits realization, regulatory compliance, sustainability/ESG, and AI governance. Scoring 60% there drags down even strong Process scores.</p>
+      </div>
+      <div class="card">
+        <h3>Target Go/No-Go Mock Gate Before Booking</h3>
+        <p>Before locking in your Pearson VUE or OnVUE slot, aim for 3+ full 180-question / 240-minute timed mocks scoring at least <strong>75% weighted (33/41/26)</strong> with <strong>no single domain below 68%</strong>, practicing both 10-minute breaks at Q60 and Q120.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>Independent study calculator by grumpster21. Not affiliated with, endorsed by, or sponsored by the Project Management Institute (PMI).</span>
+      <span>100% client-side • No account or personal email required</span>
+    </footer>
+  </div>
+
+  <script>
+    const sPeople = document.getElementById("sPeople");
+    const sProcess = document.getElementById("sProcess");
+    const sBiz = document.getElementById("sBiz");
+    const eduTier = document.getElementById("eduTier");
+    const pmMonths = document.getElementById("pmMonths");
+    const courseFormat = document.getElementById("courseFormat");
+    const weeklyHrs = document.getElementById("weeklyHrs");
+
+    function update() {
+      const p = +sPeople.value, pr = +sProcess.value, b = +sBiz.value;
+      document.getElementById("vPeople").textContent = p + "%";
+      document.getElementById("vProcess").textContent = pr + "%";
+      document.getElementById("vBiz").textContent = b + "%";
+
+      const newEco = +(p * 0.33 + pr * 0.41 + b * 0.26).toFixed(1);
+      const oldEco = +(p * 0.42 + pr * 0.50 + b * 0.08).toFixed(1);
+      const delta = +(newEco - oldEco).toFixed(1);
+      const minDom = Math.min(p, pr, b);
+
+      document.getElementById("newScore").textContent = newEco + "%";
+      document.getElementById("oldScore").textContent = oldEco + "%";
+      document.getElementById("deltaNote").textContent = `2027 Shift Impact: ${delta >= 0 ? "+" : ""}${delta}%`;
+
+      const pill = document.getElementById("scorePill");
+      if (newEco >= 75 && minDom >= 68) {
+        pill.className = "pill ok";
+        pill.textContent = "GO — Clears ≥75% Weighted & ≥68% Domain Floor";
+      } else if (newEco >= 70 && minDom >= 62) {
+        pill.className = "pill warn";
+        pill.textContent = minDom < 68
+          ? `BORDERLINE — Weakest Domain (${minDom}%) Is Below 68% Floor`
+          : `BORDERLINE — Push Weighted Score to ≥75% Before Booking`;
+      } else {
+        pill.className = "pill bad";
+        pill.textContent = "HOLD — Remediate Business Environment / Weak Domains First";
+      }
+
+      const reqMos = +eduTier.value;
+      const loggedMos = +pmMonths.value || 0;
+      const fmt = courseFormat.value;
+      const wHrs = +weeklyHrs.value;
+      document.getElementById("vWeekly").textContent = wHrs + " hrs/wk";
+      const estWeeks = Math.ceil(140 / wHrs);
+
+      const expOk = loggedMos >= reqMos;
+      const courseOk = fmt !== "live_non";
+
+      let html = "";
+      if (expOk && courseOk) {
+        html += `<div class="pill ok">Application &amp; ATP Audit Safe</div><br>`;
+      } else {
+        html += `<div class="pill bad">Eligibility Blocker Detected</div><br>`;
+      }
+      html += `<strong>Experience Check:</strong> ${expOk ? "✓ Meets" : "✗ Short by " + (reqMos - loggedMos) + " mos of"} ${reqMos}-month requirement within the 10-year window.<br>`;
+      if (fmt === "live_non") {
+        html += `<strong>35-Hour Rule (Dec 1, 2026):</strong> ✗ Live instructor-led courses on/after Dec 1, 2026 must be from a PMI ATP, China REP, or accredited academic program. Switch to a verified ATP or an eligible self-paced on-demand 35-hour course.<br>`;
+      } else if (fmt === "self") {
+        html += `<strong>35-Hour Rule (Dec 1, 2026):</strong> ✓ Self-paced / on-demand 35-hour courses remain eligible under the safe harbor. Save your completion certificate (name, provider, date, 35+ contact hours).<br>`;
+      } else {
+        html += `<strong>35-Hour Rule (Dec 1, 2026):</strong> ✓ Compliant with PMI's Dec 1, 2026 training rule. Keep your certificate and provider ID ready in case of audit.<br>`;
+      }
+      html += `<strong>Estimated Prep Timeline:</strong> ~<strong>${estWeeks} weeks</strong> at ${wHrs} hrs/wk (~140 target hours including 3 full 180Q mocks).`;
+      document.getElementById("auditOut").innerHTML = html;
+    }
+
+    [sPeople, sProcess, sBiz, eduTier, pmMonths, courseFormat, weeklyHrs].forEach(el => {
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    });
+    update();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ndabney562.github.io/pmp-2027-study-calculator/sitemap.xml
